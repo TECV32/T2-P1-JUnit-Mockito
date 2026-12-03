@@ -31,4 +31,12 @@ public class ReservaServiceTest {
     }
 
     // 2.
+    @Test
+    void test2_habitacionInvalida_debeRetornarError() {
+        String resultado = reservaService.registrarHabitacion("405", "Carlos Perez", LocalDate.now().plusDays(1));
+        assertEquals("Ingrese una habitación valida", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
+
+    //3.
 }
