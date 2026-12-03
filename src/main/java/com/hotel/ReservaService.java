@@ -26,9 +26,15 @@ public class ReservaService {
         String soloLetras = cliente.replaceAll("\\s+", "");
         if (!cliente.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$") || soloLetras.length() < 4) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+
         }
 
         //4.
+        if (!fechaReserva.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+
+        //5.
 
 
         //-----
