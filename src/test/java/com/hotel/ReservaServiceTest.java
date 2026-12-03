@@ -39,4 +39,13 @@ public class ReservaServiceTest {
     }
 
     //3.
+    @Test
+    void test3_nombreClienteInvalido_debeRetornarError() {
+        String resultado = reservaService.registrarHabitacion("105", "Ana", LocalDate.now().plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
+
+    //4.
+
 }
