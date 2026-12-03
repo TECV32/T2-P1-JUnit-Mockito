@@ -35,10 +35,9 @@ public class ReservaService {
         }
 
         //5.
-
-
+        reservaRepository.guardarReserva(habitacion, cliente, fechaReserva);
+        return "El registro ha sido exitoso";
         //-----
-        return "";
     }
 
 }
