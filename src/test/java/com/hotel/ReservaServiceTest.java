@@ -47,5 +47,11 @@ public class ReservaServiceTest {
     }
 
     //4.
+    @Test
+    void test4_fechaReservaInvalida_debeRetornarError() {
+        String resultado = reservaService.registrarHabitacion("201", "Carlos Perez", LocalDate.now());
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 
 }
