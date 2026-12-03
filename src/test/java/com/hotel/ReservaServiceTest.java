@@ -1,0 +1,34 @@
+package com.hotel;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository reservaRepository;
+
+    @InjectMocks
+    private ReservaService reservaService;
+
+    // Separación
+
+    // 1.
+    @Test
+    void test1_camposEnBlanco_debeRetornarError() {
+        String resultado = reservaService.registrarHabitacion("", "Carlos Perez", LocalDate.now().plusDays(1));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
+
+    // 2.
+}
