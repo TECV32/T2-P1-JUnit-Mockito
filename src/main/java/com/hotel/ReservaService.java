@@ -20,15 +20,19 @@ public class ReservaService {
         //2.
         if (!habitacion.matches("^[1-3][0-9]{2}$")) {
             return "Ingrese una habitación valida";
+        }
 
         //3.
-
-        //----
+        String soloLetras = cliente.replaceAll("\\s+", "");
+        if (!cliente.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$") || soloLetras.length() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+
+        //4.
+
+
+        //-----
         return "";
     }
-
-
-
 
 }
