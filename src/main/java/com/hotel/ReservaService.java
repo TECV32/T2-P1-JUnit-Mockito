@@ -10,7 +10,16 @@ public class ReservaService {
         this.reservaRepository = reservaRepository;
     }
 
+    //1.
     public String registrarHabitacion(String habitacion, String cliente, LocalDate fechaReserva) {
-        return ""; // Implementaremos paso a paso con TDD
+        if (habitacion == null || habitacion.trim().isEmpty() ||
+                cliente == null || cliente.trim().isEmpty() ||
+                fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+        return "";
     }
+
+    //2.
+
 }
