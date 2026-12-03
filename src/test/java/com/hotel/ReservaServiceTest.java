@@ -54,4 +54,14 @@ public class ReservaServiceTest {
         verifyNoInteractions(reservaRepository);
     }
 
+    //5.
+    @Test
+    void test5_datosValidos_debeRegistrarExitosamente() {
+        LocalDate fechaFutura = LocalDate.now().plusDays(3);
+        String resultado = reservaService.registrarHabitacion("302", "Carlos Perez", fechaFutura);
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(reservaRepository, times(1)).guardarReserva("302", "Carlos Perez", fechaFutura);
+    }
+
 }
